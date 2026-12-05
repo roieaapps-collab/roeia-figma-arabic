@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif; background: #0b1226; color: #eef1f8; width: 320px; padding: 16px; font-size: 13px; }
+  .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .mark { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #1b2a5e, #d6336c); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; color: #fff; }
+  h1 { font-size: 16px; font-weight: 800; }
+  .sub { color: #9aa7c7; font-size: 12px; margin-bottom: 14px; }
+  section { background: #141d3d; border: 1px solid #26325e; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+  h2 { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+  h2 .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #d6336c; margin-left: 6px; vertical-align: middle; }
+  label { display: block; color: #9aa7c7; font-size: 12px; margin: 6px 0 4px; }
+  select, input { width: 100%; background: #0b1226; color: #eef1f8; border: 1px solid #2c3a6e; border-radius: 8px; padding: 7px 8px; font-family: inherit; font-size: 13px; }
+  button { width: 100%; margin-top: 10px; background: linear-gradient(135deg, #d6336c, #b0255a); color: #fff; border: 0; border-radius: 9px; padding: 9px; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  button.secondary { background: #1e2a55; }
+  button:active { transform: scale(0.99); }
+  .hint { color: #8494b8; font-size: 11px; margin-top: 6px; line-height: 1.6; }
+  #status { background: #0e1734; border: 1px solid #26325e; border-radius: 9px; padding: 8px 10px; font-size: 12px; min-height: 34px; line-height: 1.6; }
+  #results { list-style: none; margin-top: 8px; max-height: 150px; overflow: auto; }
+  #results li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 8px; border-radius: 7px; background: #0b1226; margin-bottom: 5px; font-size: 12px; }
+  .badge { border-radius: 20px; padding: 1px 8px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+  .ok { background: #123d2c; color: #4ade80; }
+  .tight { background: #4a3a10; color: #fbbf24; }
+  .overflow { background: #4a1420; color: #fb7185; }
+  .foot { text-align: center; color: #66779f; font-size: 11px; margin-top: 6px; }
+</style>
+</head>
+<body>
+  <div class="brand"><div class="mark">ر</div><div><h1>حقيبة المصمم العربي</h1><div class="sub">Roeia Arabic — إضافة فيجما من شركة رؤية</div></div></div>
+
+  <section>
+    <h2><span class="dot"></span>ملء المحتوى</h2>
+    <label for="category">نوع المحتوى</label>
+    <select id="category">
+      <option value="auto">تلقائي حسب اسم الطبقة</option>
+      <option value="name">أسماء أشخاص</option>
+      <option value="product">أسماء منتجات</option>
+      <option value="price">أسعار</option>
+      <option value="city">مدن</option>
+      <option value="address">عناوين (مدينة + حي)</option>
+      <option value="phone">أرقام هواتف</option>
+      <option value="order">أرقام طلبات</option>
+      <option value="button">نصوص أزرار</option>
+      <option value="heading">عناوين</option>
+      <option value="description">وصف</option>
+      <option value="empty">حالات فارغة</option>
+    </select>
+    <label for="locale">المنطقة</label>
+    <select id="locale"><option value="sa">السعودية</option><option value="eg">مصر</option></select>
+    <button id="fillBtn">ملء الطبقات المحددة</button>
+    <div class="hint">حدّد طبقات نصية أو إطاراً، وسيتم ملء النصوص بمحتوى عربي واقعي بدون تكرار حتى نفاد المجموعة.</div>
+  </section>
+
+  <section>
+    <h2><span class="dot"></span>عكس الاتجاه RTL</h2>
+    <button id="mirrorBtn">عكس الإطار المحدد إلى RTL</button>
+    <div class="hint">يعكس ترتيب العناصر والحشو والمحاذاة، ويقلب الأيقونات الاتجاهية (أسهم/رجوع) دون المساس بالشعارات وأيقونات التشغيل.</div>
+  </section>
+
+  <section>
+    <h2><span class="dot"></span>فحص الفيض</h2>
+    <button id="overflowBtn" class="secondary">فحص فيض النصوص</button>
+    <ul id="results"></ul>
+    <div class="hint">يقدّر عرض النص العربي مقارنة بعرض الطبقة وينبّهك للطبقات المهددة بالفيض.</div>
+  </section>
+
+  <section>
+    <h2><span class="dot"></span>خطوط عربية</h2>
+    <label for="preset">مقياس الخط</label>
+    <select id="preset">
+      <option value="standard">المقياس القياسي (حسب الدور)</option>
+      <option value="display">عرض 32</option>
+      <option value="heading">عنوان 24</option>
+      <option value="subheading">عنوان فرعي 18</option>
+      <option value="body">نص 16</option>
+      <option value="ui">واجهة 13</option>
+      <option value="caption">تسمية 12</option>
+    </select>
+    <button id="presetBtn" class="secondary">تطبيق المقياس واقتراح الخط</button>
+    <div class="hint">يطبّق أحجاماً وارتفاعات أسطر مناسبة للعربية (1.7) ويقترح IBM Plex Sans Arabic عند الحاجة.</div>
+  </section>
+
+  <div id="status">جاهز. حدّد عناصر في فيجما ثم اختر إجراءً.</div>
+  <div class="foot">شركة رؤية — Roeia</div>
+
+<script>
+  var statusEl = document.getElementById('status');
+  var resultsEl = document.getElementById('results');
+  function send(type, payload) {
+    parent.postMessage({ pluginMessage: Object.assign({ type: type }, payload || {}) }, '*');
+  }
+  document.getElementById('fillBtn').onclick = function () {
+    send('fill', { category: document.getElementById('category').value, locale: document.getElementById('locale').value });
+  };
+  document.getElementById('mirrorBtn').onclick = function () { send('mirror'); };
+  document.getElementById('overflowBtn').onclick = function () { send('overflow'); };
+  document.getElementById('presetBtn').onclick = function () {
+    send('presets', { preset: document.getElementById('preset').value });
+  };
+  window.onmessage = function (event) {
+    var msg = event.data && event.data.pluginMessage;
+    if (!msg) return;
+    if (msg.type === 'status') statusEl.textContent = msg.text;
+    if (msg.type === 'overflow-results') {
+      resultsEl.innerHTML = '';
+      var labels = { ok: 'سليم', tight: 'ضيّق', overflow: 'فيض' };
+      (msg.results || []).forEach(function (r) {
+        var li = document.createElement('li');
+        var name = document.createElement('span'); name.textContent = r.name;
+        var badge = document.createElement('span'); badge.className = 'badge ' + r.risk;
+        badge.textContent = labels[r.risk] + (r.risk === 'overflow' ? ' +' + Math.round(r.overflowBy) + 'px' : '');
+        li.appendChild(name); li.appendChild(badge); resultsEl.appendChild(li);
+      });
+      statusEl.textContent = msg.text || 'اكتمل فحص الفيض.';
+    }
+  };
+</script>
+</body>
+</html>
